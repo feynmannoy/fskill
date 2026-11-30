@@ -3,9 +3,9 @@ name: research
 description: Investigate a question using primary sources and write a cited research note.
 ---
 
-Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
+Do the research in the current session by default. Use a background agent with a fresh context only if the user explicitly authorizes delegation and the tool is available.
 
-Its job:
+In either case:
 
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
 2. Write the findings to a single Markdown file, citing each claim's source.

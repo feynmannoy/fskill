@@ -3,22 +3,20 @@ name: code-review
 description: Review a PR, branch, or diff against requirements and repository standards.
 ---
 
-Two-axis review of the diff between `HEAD` and a fixed point the user supplies:
+Review the requested changes along two axes:
 
 - **Standards**: does the code conform to this repo's documented coding standards?
 - **Spec**: does the code faithfully implement the originating issue / spec?
 
-Both axes run as **parallel sub-agents** so they don't pollute each other's context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+Review both axes in the current session by default. Delegate independent passes only if the user explicitly authorizes it and sub-agents are available. Use a fresh context for each delegated pass.
 
 ## Process
 
-### 1. Pin the fixed point
+### 1. Identify the review scope
 
-Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn't specify one, ask for it.
+For a requested working-tree review, use `git status --short` and `git diff HEAD` to cover staged and unstaged edits; read relevant untracked files listed by status. For a staged-only review, use `git diff --cached`. No baseline is needed for either.
 
-Capture the diff command once: `git diff <fixed-point>...HEAD` (three-dot, so the comparison is against the merge-base). Also note the list of commits via `git log <fixed-point>..HEAD --oneline`.
-
-Before going further, confirm the fixed point resolves (`git rev-parse <fixed-point>`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+For a PR, use its base and head; for an explicit Git baseline, verify it resolves and compare from the merge base (`git diff <base>...<head>`). List the relevant commits when there are any. State the scope, report empty or invalid comparisons, and ask only if the intended scope cannot be determined.
 
 ### 2. Identify the spec source
 
@@ -27,7 +25,7 @@ Look for the originating spec, in this order:
 1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
 2. A path the user passed as an argument.
 3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
-4. If nothing is found, ask the user where the spec is. If they say there isn't one, the **Spec** sub-agent will skip and report "no spec available".
+4. Use requirements stated in the conversation when no formal spec is available, and label that basis. If there are no requirements to check, report "no spec available" and continue with Standards.
 
 ### 3. Identify the standards sources
 
@@ -55,23 +53,12 @@ Each smell reads *what it is* → *how to fix*; match it against the diff:
 
 **Term drift is a Standards finding.** If the diff changes the behaviour of a domain concept, check the project glossary (the path `AGENTS.md` names) still defines that concept correctly. A stale or missing entry is reported on the Standards axis, not silently fixed.
 
-### 4. Spawn both sub-agents in parallel
+### 4. Run two independent passes
 
-Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+- **Standards:** Cite the file and rule for each documented violation. For smells, name the heuristic and cite the changed lines. Do not treat heuristics as rules or duplicate findings covered by tooling.
+- **Spec:** Cite the relevant requirement and changed lines for missing or partial behavior, scope creep, or incorrect implementation. If no requirements are available, mark this pass as not assessed.
 
-**Standards sub-agent prompt** should include:
-
-- The full diff command and commit list.
-- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
-
-**Spec sub-agent prompt** should include:
-
-- The diff command and commit list.
-- The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
-
-If the spec is missing, skip the Spec sub-agent and note this in the final report.
+If delegation is explicitly authorized and available, pass the same review scope to each reviewer, with the standards sources and smell baseline for one and the requirements for the other. Otherwise do both passes here.
 
 ### 5. Aggregate
 
