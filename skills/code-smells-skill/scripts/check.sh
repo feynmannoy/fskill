@@ -13,7 +13,7 @@ ok()  { printf '\033[32m  ✓ %s\033[0m\n' "$*"; }
 
 echo "1) frontmatter"
 name=$(awk '/^name:/{print $2; exit}' "$SKILL")
-[ "$name" = "design-antipatterns" ] && ok "name=$name" || bad "name 应为 design-antipatterns，实际 '$name'"
+[ "$name" = "code-smells-skill" ] && ok "name=$name" || bad "name 应为 code-smells-skill，实际 '$name'"
 
 echo "1b) 许可证"
 grep -q '^license:' "$SKILL" && ok "SKILL.md 声明了 license" || bad "SKILL.md 缺 license 字段"

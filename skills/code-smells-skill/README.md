@@ -1,4 +1,4 @@
-# design-antipatterns
+# code-smells-skill
 
 给 coding agent 装一道闸门，拦三类"能跑但会变贵"的代码债。**编号即优先级**：D1 最该先查，D8 最后；P1 最该先查，P10 最后；F1 最该先查，F10 最后。三个编号空间独立。
 
@@ -45,7 +45,7 @@ D1–D4（过度设计 → 过度防护 → 晦涩 → 重复）的顺序来自�
 
 ## 结构
 
-这个目录是 `fskill` 包中的 `design-antipatterns` 技能入口，原仓库为 [`code-smells-skill`](https://github.com/feynmannoy/code-smells-skill)。
+这个目录是 `fskill` 包中的 `code-smells-skill` 技能入口，原仓库为 [`code-smells-skill`](https://github.com/feynmannoy/code-smells-skill)。
 
 ```
 SKILL.md                      # 三张清单 + 排查优先级 + 红线表 + 动作 A/B + 借口表 + 判定纪律
@@ -77,7 +77,7 @@ bash scripts/check.sh
 pi install git:github.com/feynmannoy/fskill
 ```
 
-在 Pi 中运行 `/reload` 或重启后，可用 `/skill:design-antipatterns`。
+在 Pi 中运行 `/reload` 或重启后，可用 `/skill:code-smells-skill`。
 
 ## 出处
 

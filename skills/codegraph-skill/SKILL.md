@@ -1,6 +1,6 @@
 ---
-name: codegraph
-description: Use CodeGraph to trace symbols, call paths, change impact, and affected tests.
+name: codegraph-skill
+description: 用 CodeGraph 查符号、调用链、改动影响和受影响的测试。
 ---
 
 # CodeGraph · 结构检索

@@ -1,6 +1,6 @@
 ---
-name: design-antipatterns
-description: Catch structural, backend performance, and frontend antipatterns in code changes.
+name: code-smells-skill
+description: 写代码或审查改动时，识别结构、后端性能和前端反模式。
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"

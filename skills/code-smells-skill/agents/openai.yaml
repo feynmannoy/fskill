@@ -1,0 +1,3 @@
+interface:
+  display_name: "Design Antipatterns"
+  short_description: "识别结构、后端性能和前端反模式"

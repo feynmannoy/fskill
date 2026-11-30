@@ -1,8 +1,8 @@
 {
-  "name": "design-antipatterns",
+  "name": "code-smells-skill",
   "version": "2.4.0",
   "license": "CC-BY-4.0",
-  "description": "Agent skill：拦两类代码债（设计腐化 D1–D8、性能反模式 P1–P10）",
+  "description": "识别结构、后端性能和前端反模式。",
   "scripts": {
     "check": "bash scripts/check.sh"
   },

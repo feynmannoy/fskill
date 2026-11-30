@@ -12,6 +12,6 @@ Restart Pi or run `/reload` after installing. Use `/skill:<name>` to invoke a sk
 
 ## Included skills
 
-`code-review`, `codebase-design`, `codegraph`, `design-antipatterns`, `domain-modeling`, `handoff`, `impeccable`, `interview-me`, `pr`, `prototype`, `research`, `retro`, and `tdd`.
+`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `domain-modeling`, `handoff`, `impeccable`, `interview-me`, `pr`, `prototype`, `research`, `retro`, and `tdd`.
 
-All 13 skills are included in this package; no separate skill repositories need to be installed. The `codegraph` skill still requires the CodeGraph CLI. Licenses and attribution are kept with their respective skills.
+All 13 skills are included in this package; no separate skill repositories need to be installed. `codegraph-skill` still requires the CodeGraph CLI. Licenses and attribution are kept with their respective skills.
