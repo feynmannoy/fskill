@@ -1,0 +1,10 @@
+{
+  "name": "fskill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A personal collection of skills for Pi.",
+  "keywords": ["pi-package"],
+  "pi": {
+    "skills": ["./skills"]
+  }
+}
