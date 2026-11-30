@@ -1,0 +1,21 @@
+# License
+
+Copyright (c) 2026 feynmannoy
+
+本仓库内容采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 授权。
+This work is licensed under the Creative Commons Attribution 4.0 International License.
+
+你可以自由地共享（复制、分发）与改编（修改、再创作），包括商业用途，条件是：
+
+1. **署名** —— 保留上方的版权声明与许可声明，并在修改过的版本中说明做了哪些改动，指明原始出处。
+2. **不增加额外限制** —— 不得用法律条款或技术措施限制他人行使本许可允许的权利。
+3. **无担保** —— 本作品按"原样"提供，不附带任何明示或默示的担保。
+
+许可全文（具有法律效力的正式文本）：<https://creativecommons.org/licenses/by/4.0/legalcode>
+可读摘要：<https://creativecommons.org/licenses/by/4.0/>
+
+## 第三方材料
+
+- `references/performance.md` 中 P 系列条目的名称与检出方向整理自 Microsoft Azure Architecture Center 的 *Performance antipatterns*（<https://learn.microsoft.com/en-us/azure/architecture/antipatterns/>），该文档由 Microsoft 以 CC BY 4.0 授权发布。
+- `references/design-decay.md` 中 D 系列七条的名称整理自 L. Davis (1988) 的 design smells，以及 Robert C. Martin 在 *Agile Software Development: Principles, Patterns, and Practices* 中的整理。
+- 本仓库的条目文本为重新撰写，不是原文翻译；引用上述来源时请遵循各自的许可条款。
