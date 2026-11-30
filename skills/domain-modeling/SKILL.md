@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a glossary, or recording or editing an ADR.
+description: Clarify domain terminology and capture it in glossaries or ADRs.
 ---
 
 # Domain Modeling
@@ -9,7 +9,7 @@ Actively build and sharpen the project's domain model as you design. This is the
 
 ## Where the glossary lives
 
-**Write one place.** The canonical path comes from the project's `AGENTS.md` (the `术语:` / `glossary:` line); if it names nothing, write `docs/GLOSSARY.md`. Never create a second glossary at a different path just because one isn't there yet — that splits the vocabulary and every skill quietly reads a different file.
+**Write one place.** The canonical path comes from the project's `AGENTS.md` (the `glossary:` line or its local-language equivalent); if it names nothing, write `docs/GLOSSARY.md`. Never create a second glossary at a different path just because one isn't there yet — that splits the vocabulary and every skill quietly reads a different file.
 
 **Read with fallback.** When you only need vocabulary, read the project glossary **if it exists** — the AGENTS.md path first, then `docs/GLOSSARY.md`, then `GLOSSARY.md`. If none exists and you're not changing the model, don't invent terms silently — ask.
 

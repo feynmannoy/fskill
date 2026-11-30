@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when writing a PR body."
+description: Write or revise a pull request description.
 metadata:
   credits:
     skill: show-me
