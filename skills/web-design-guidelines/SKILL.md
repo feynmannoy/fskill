@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Audit web UI for accessibility, interaction, and UX guideline compliance.
+description: Check web UI code against accessibility and interaction guidelines.
 license: MIT
 metadata:
   author: vercel

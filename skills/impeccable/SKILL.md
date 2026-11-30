@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: Design, audit, or polish web and mobile interfaces and their design systems.
+description: Design, critique, or refine the visual design of web and mobile interfaces.
 version: 4.12.0
 license: Apache 2.0
 allowed-tools:

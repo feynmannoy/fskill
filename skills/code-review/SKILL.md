@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a PR, branch, or diff against coding standards and the originating spec.
+description: Review a PR, branch, or diff against requirements and repository standards.
 ---
 
 Two-axis review of the diff between `HEAD` and a fixed point the user supplies:

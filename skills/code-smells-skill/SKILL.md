@@ -1,6 +1,6 @@
 ---
 name: code-smells-skill
-description: Spot structural, backend performance, and frontend antipatterns in code changes.
+description: Check planned or actual code changes for structural and performance antipatterns.
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"

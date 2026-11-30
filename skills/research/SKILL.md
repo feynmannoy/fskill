@@ -1,6 +1,6 @@
 ---
 name: research
-description: Research a question using primary sources and record the findings in the repo.
+description: Investigate a question using primary sources and write a cited research note.
 ---
 
 Spin up a **background agent** to do the research, so you keep working while it reads. Start it with a fresh context window.
