@@ -2,20 +2,19 @@
 
 Copyright (c) 2026 feynmannoy
 
-本仓库内容采用 **Creative Commons Attribution 4.0 International (CC BY 4.0)** 授权。
-This work is licensed under the Creative Commons Attribution 4.0 International License.
+This work is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
 
-你可以自由地共享（复制、分发）与改编（修改、再创作），包括商业用途，条件是：
+You may share and adapt the work, including for commercial purposes, subject to these terms:
 
-1. **署名** —— 保留上方的版权声明与许可声明，并在修改过的版本中说明做了哪些改动，指明原始出处。
-2. **不增加额外限制** —— 不得用法律条款或技术措施限制他人行使本许可允许的权利。
-3. **无担保** —— 本作品按"原样"提供，不附带任何明示或默示的担保。
+1. **Attribution:** Retain the copyright and license notices, identify the original source, and indicate changes in modified versions.
+2. **No additional restrictions:** Do not apply legal terms or technological measures that restrict others from doing what the license permits.
+3. **No warranties:** The work is provided as-is, without express or implied warranties.
 
-许可全文（具有法律效力的正式文本）：<https://creativecommons.org/licenses/by/4.0/legalcode>
-可读摘要：<https://creativecommons.org/licenses/by/4.0/>
+Legal text: <https://creativecommons.org/licenses/by/4.0/legalcode>
+Readable summary: <https://creativecommons.org/licenses/by/4.0/>
 
-## 第三方材料
+## Third-party materials
 
-- `references/performance.md` 中 P 系列条目的名称与检出方向整理自 Microsoft Azure Architecture Center 的 *Performance antipatterns*（<https://learn.microsoft.com/en-us/azure/architecture/antipatterns/>），该文档由 Microsoft 以 CC BY 4.0 授权发布。
-- `references/design-decay.md` 中 D 系列七条的名称整理自 L. Davis (1988) 的 design smells，以及 Robert C. Martin 在 *Agile Software Development: Principles, Patterns, and Practices* 中的整理。
-- 本仓库的条目文本为重新撰写，不是原文翻译；引用上述来源时请遵循各自的许可条款。
+- The P-series names and detection guidance in `references/performance.md` draw from Microsoft Azure Architecture Center's [Performance antipatterns](https://learn.microsoft.com/en-us/azure/architecture/antipatterns/), published by Microsoft under CC BY 4.0.
+- Seven D-series names in `references/design-decay.md` draw from L. Davis's 1988 design smells and Robert C. Martin's discussion in *Agile Software Development: Principles, Patterns, and Practices*.
+- The original checklist text was independently written, not translated from those sources. Follow the applicable license when quoting source materials. This English adaptation was translated and condensed from the original skill for fskill.

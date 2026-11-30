@@ -1,214 +1,92 @@
 ---
 name: code-smells-skill
-description: 写代码或审查改动时，识别结构、后端性能和前端反模式。
+description: Spot structural, backend performance, and frontend antipatterns in code changes.
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"
 ---
-# 设计反模式闸门
+# Code Smells
 
-代码「能跑」之后还剩三类债，这个 skill 用三张带编号的清单去拦它们。三边都不是设计原则，而是**可观察的形状**——每条都能落到某一行代码或某个指标上，所以能被机械执行，也能被判定对错。
+Look for observable patterns that increase the cost of the next change or amplify the cost of each request or interaction. These checklists do not cover correctness, security, accessibility, data races, data consistency, test quality, or style preferences.
 
-**范围**：结构债（改动的代价）、后端性能债（请求与资源的放大）、前端债（渲染次数、DOM 规模、bundle 体积、effect 生命周期）。**不覆盖**：可访问性、安全漏洞、正确性 bug、并发安全与数据竞争、测试质量、数据一致性、命名与格式偏好。这些各有专门的工具链（测试、race detector、SAST、linter），混进这些清单只会稀释判据——这里每一条都必须能落到“下一次改动要付多少代价”或“每单位流量/交互放大多少成本”。
+Check structural debt first: it has no alerts and spreads when later changes copy existing patterns. Backend and frontend issues often have clearer entry points. Within each list, lower numbers are checked first. This is a review order, not a frequency measurement or severity rating.
 
-## 排查优先级
-
-**编号就是优先级**：D1 最该先查，D8 最后；P1 最该先查，P10 最后；F1 最该先查，F10 最后。三个编号空间独立——D 是结构债、P 是后端性能债、F 是前端债，各自从 1 编号，不共用优先级序。审代码时从小号往大号查，写代码前按动作 A 的位置表定向查。
-
-三张清单里结构债整体排在最前，因为：
-
-- **结构债没有告警**。性能债会在延迟、账单、错误率上自己冒出来；结构债只在"下次改它"时收账，写的时候不拦就再也拦不住。
-- **它会扩散**。一个为"可能用到"建的抽象、一个吞掉错误的 `catch`，会被后续每次改动当成范例复制；一次话痨 I/O 只脏一个函数。
-- **性能债的触发条件明确**。位置表按"你要动哪一层"索引，能快速落到具体条目；结构债没有位置线索，只能靠默认顺序兜住。
-
-D1–D4 的顺序来自一线评审里反复出现的同一批形状：为加两个 header 生成一整套鉴权、给没有消费方的值算校验和、对类型系统已保证非空的变量判空。
-
-**这是优先级判断，不是测出来的频率。** P 系列单条命中的代价通常更高，命中时按动作 B 的档位表定级，不因为排在大号就放过。
-
-## 清单一 · 结构债（D1–D8）
-
-**问题**：结构在腐化，于是**改动的成本**持续上升——不是功能坏了，是动它变贵了。
-**为什么难发现**：没有报错、没有告警，只有"这次又要改 6 个文件"和"没人敢碰这块"。
-
-| # | 名字 | 一句话 |
+| ID | Pattern | What to avoid or change |
 |---|---|---|
-| D1 | Needless Complexity（过度设计） | 为"将来可能需要"提前造结构，当前只有一个使用者 |
-| D2 | Over-Protection（过度防护） | 为不存在的失败写防御，或把真实失败吞掉 |
-| D3 | Opacity（晦涩） | 要读透实现才知道意图，接口签名看不出能干什么 |
-| D4 | Needless Repetition（重复） | 同一概念散落多处，各自演化 |
-| D5 | Fragility（脆弱） | 一改就坏，且坏在和改动无关的地方 |
-| D6 | Rigidity（僵化） | 小需求引发连锁修改 |
-| D7 | Viscosity（粘滞） | 正确做法比取巧费劲，于是都取巧；或验证太慢，于是不验证 |
-| D8 | Immobility（固化） | 想复用一部分，拖出来要连带一堆无关依赖 |
+| D1 | Needless Complexity | Wait for a second real use before adding an interface, base class, option, or plugin layer. |
+| D2 | Over-Protection | Validate at boundaries; do not recheck a non-null contract, hide errors behind defaults, or keep fallbacks no one can observe. Handle failures or propagate them with context. |
+| D3 | Opacity | Use domain names instead of `data`, `process`, `handle`, or `Manager` when those names obscure intent. |
+| D4 | Needless Repetition | Keep one business rule in one place; do not merge unrelated concepts just because their code looks alike. |
+| D5 | Fragility | Remove implicit dependencies that make unrelated behavior break when this code changes. |
+| D6 | Rigidity | Avoid small changes that require coordinated edits across many files. |
+| D7 | Viscosity | Make the correct path easier than the shortcut, including fast local verification. |
+| D8 | Immobility | Separate reusable logic from irrelevant dependencies. |
+| P1 | Chatty I/O | Batch per-record I/O; accumulate high-frequency events and write once on a meaningful action. |
+| P2 | Extraneous Fetching | Select only needed rows and fields; paginate rather than loading the whole object graph. |
+| P3 | Improper Instantiation | Reuse clients and pools instead of constructing them on every request. |
+| P4 | Retry Storm | Use bounded retries with backoff, jitter, and idempotency where needed. |
+| P5 | Synchronous I/O | Do not block request threads or use `.Result`, `.Wait()`, or synchronous sleep inside async flows. |
+| P6 | No Caching | Cache expensive repeated work only with a complete key and an explicit invalidation policy. |
+| P7 | Busy Front End | Queue heavy work for a worker instead of starting it from a web request thread. |
+| P8 | Busy Database | Keep business computation out of the database when it bottlenecks storage and queries. |
+| P9 | Noisy Neighbor | Isolate or limit tenants when one can degrade service for the rest. |
+| P10 | Monolithic Persistence | Separate storage workloads when conflicting access patterns materially interfere. |
+| F1 | Effect Fetching | Prefer a server component, loader, or query library to hand-rolled fetch state in `useEffect`. |
+| F2 | Effect Race | Cancel obsolete requests, check request identity, or delegate to a query library. |
+| F3 | Effect Loop | Derive state during render or update it in an event instead of feeding an effect its own dependency. |
+| F4 | Stale Closure | Use accurate dependencies, functional updates, refs, or `useEffectEvent` as appropriate. |
+| F5 | Client/Server Misplacement | Push `"use client"` down to interactive leaves and pass only needed fields across the RSC boundary. |
+| F6 | Render Waterfall | Run independent requests in parallel rather than serially awaiting them. |
+| F7 | Unnecessary Re-render | Profile before memoizing; stabilize props or split Context when evidence points there. |
+| F8 | Oversized Bundle | Prefer direct imports, lazy loading, and deferred noncritical third-party scripts. |
+| F9 | Unvirtualized List | Virtualize, paginate, or skip offscreen rendering for large lists. |
+| F10 | Missing States | Cover loading, error, empty, and success; contain rendering failures with error boundaries. |
 
-## 清单二 · 性能债（P1–P10）
+Read only the relevant entries in [design-decay](references/design-decay.md), [performance](references/performance.md), or [frontend](references/frontend.md). See [worked examples](references/worked-example.md) for findings and false positives.
 
-**问题**：一次业务操作被拆成 N 次资源交互，或者本可复用的对象被反复创建。单次的浪费很小，乘上频率就是延迟、账单和故障放大。
-**为什么难发现**：功能测试全绿。它只在量级上来、依赖变慢、或流量集中时暴露。
+## Action A: Before and after writing code
 
-| # | 名字 | 一句话 |
-|---|---|---|
-| P1 | Chatty I/O | 该一次做的事拆成很多次小请求（循环体内建对象、拼字符串、逐条写库） |
-| P2 | Extraneous Fetching | 取回远超所需的数据（`SELECT *`、整张表、整个对象图） |
-| P3 | Improper Instantiation | 该复用的客户端/连接池每次调用新建一次 |
-| P4 | Retry Storm | 服务已经不行了还高频重试，把故障放大 |
-| P5 | Synchronous I/O | 同步阻塞占住线程，并发上来吞吐反而上不去 |
-| P6 | No Caching | 反复重算/重取同样的昂贵结果 |
-| P7 | Busy Front End | 重活放在请求路径上的后台线程，抢走处理请求的线程 |
-| P8 | Busy Database | 业务逻辑塞进存储过程/触发器，数据库既是存储又是计算 |
-| P9 | Noisy Neighbor | 多租户共享资源，一个租户把其他人拖慢 |
-| P10 | Monolithic Persistence | 冷热数据、不同访问模式挤在同一存储里互相拖累 |
+In no more than five lines, identify the touched layers, read the matching detection signals, and say whether the planned code would introduce a listed pattern. If so, choose a different implementation. If compatibility or scope rules it out, name the pattern and explain why it remains. After editing, rescan only added or changed lines.
 
-条目详情按需读：[design-decay.md](references/design-decay.md)（D1–D8，各带反向指标与误报边界）· [performance.md](references/performance.md)（P1–P10，各带误报边界）· [worked-example.md](references/worked-example.md)（两个该报的判例 + 两个不该报的反例）
-
-## 清单三 · 前端债（F1–F10）
-
-**问题**：一次交互被拆成多次渲染、多次请求、一大包 JS，或者 effect 的生命周期写错。单次浪费小，乘上交互频率和设备差异就是卡顿、请求放大和“玄学 bug”。
-**为什么难发现**：类型检查、构建、happy-path 测试全绿。它只在连续输入、慢网络、慢设备上显形。
-
-| # | 名字 | 一句话 |
-|---|---|---|
-| F1 | Effect Fetching | 组件里用 useEffect 取数，缓存/去重/竞态各写一份 |
-| F2 | Effect Race | 旧请求后返回，覆盖新结果 |
-| F3 | Effect Loop | effect 更新自己依赖的状态，无限请求 |
-| F4 | Stale Closure | 回调/订阅捕获旧 props/state |
-| F5 | Client/Server Misplacement | `"use client"` 太高、整对象过 RSC 边界 |
-| F6 | Render Waterfall | 本可并行的取数写成串行 |
-| F7 | Unnecessary Re-render | 行内对象/函数让 memo 失效，整树重渲染 |
-| F8 | Oversized Bundle | barrel import、整库 import、重组件未懒加载 |
-| F9 | Unvirtualized List | 长列表全量渲染 DOM |
-| F10 | Missing States | 只有 happy path，无 loading/error/empty/Error Boundary |
-
-条目详情按需读：[frontend.md](references/frontend.md)（F1–F10，各带检出与误报边界）
-
-## 两个动作
-
-| 你在做什么 | 必须做的事 |
+| Where you are working | Read |
 |---|---|
-| 要写/改代码 | **写之前**跑预检（动作 A）；**写之后**自查 diff |
-| 要审代码 | **扫出**已有命中，逐条给方案（动作 B） |
+| Module, interface, abstraction, or config | D1, D3 |
+| Validation, error handling, fallback, or retries | D2 first, then P4 |
+| Queries, listing, reports, or exports | P2, P6 |
+| Writes, schema, or migrations | P1, P10 |
+| External calls, queues, webhooks, or loops | P1, P4, P5 |
+| New clients, connections, or pools | P3 |
+| Background work in the web layer | P7 |
+| Boundaries, reuse, or dependencies | D4, D5, D6, D8 |
+| Component data loading or refetching | F1, F2, F3 |
+| Effects, subscriptions, timers, or callbacks | F3, F4 |
+| Client/server splits or RSC props | F5 |
+| Request order in pages, routes, or trees | F6 |
+| Memo, Context, lists, or input responsiveness | F7, F9 |
+| Dependencies, bundles, or third-party scripts | F8 |
+| Async UI or error handling | F10 |
 
-### 红线：写代码时这些形状一律不写
+## Action B: Review code
 
-按优先级排序，碰到就换写法，不要"先这样，以后再优化"：
+1. State the scope. Prefer user-specified paths, then uncommitted `git diff`, then `git diff main...HEAD`, then use the table above to narrow the area. Ask if the scope is unclear; do not silently scan the whole repository.
+2. Keep only findings you can tie to a specific line or metric. Check the reference's false positives first. Three well-supported findings are better than ten guesses.
+3. Sort findings by severity. For each, cite `file:line`, name the pattern, show the evidence, explain the impact, and give the smallest concrete fix.
 
-| 不写 | 换成 | 条目 |
-|---|---|---|
-| 为"将来可能需要"建只被用一次的接口/基类/配置项/插件层 | 等出现第二个使用者再抽 | D1 |
-| 对类型系统/契约已保证非空的值判空、加 `?? 默认值` | 只在系统边界校验，内部靠类型 | D2 |
-| `catch {}` / `except: pass` / 把错误包成 `null` 往上返回 | 要么在此处处理（有明确后果），要么带上下文抛上去 | D2 |
-| 没有任何观察者的防御分支（校验和、降级、重试，没人读结果） | 删掉；要留就必须有日志/指标/测试 | D2 |
-| 叫 `data`、`process`、`handle`、`Manager` 的命名；要靠注释说明"这行在干什么" | 名字说清业务含义 | D3 |
-| 同一条业务规则在多个文件里各写一份 | 同一概念只写一次 | D4 |
-| 事件处理器（每次按键/每次失败/每次滚动）里 `INSERT`/`UPDATE` | 内存累计，一次有意义的事件写入 | P1 |
-| 循环体内建对象、拼字符串、逐条读写数据库 | 批量写、`IN (...)` 一次查、JOIN | P1 |
-| 列表接口 `SELECT *` 或返回整个对象图 | 只取需要的列，分页，投影 | P2 |
-| 每个请求里 `new HttpClient()` / `new PgPool()` / `new RedisClient()` | 进程内单例、注入或连接池 | P3 |
-| 固定间隔、无次数上限的重试 | 指数退避 + 抖动 + 重试预算 + 幂等键 | P4 |
-| 请求路径上阻塞等待；异步链路里 `.Result` / `.Wait()` / 同步 sleep | 全链路异步，或把这段挪出请求路径 | P5 |
-| 请求处理中起线程做重活 | 丢进队列，由 worker 执行 | P7 |
-| 组件里 `useEffect(() => { fetch(...) }, [])` | 用 server component / loader / SWR / TanStack Query | F1 |
-| effect 里 `fetch` 无 `AbortController` / 请求 id | cleanup abort，或交取数库 | F2 |
-| effect 里 `setState` 且该 state 在依赖数组 | render 期派生，或事件处理里 set | F3 |
-| 订阅/定时器里读 state 但依赖为空 | 函数式 setState、useRef、useEffectEvent | F4 |
-| `"use client"` 标在路由根；整条记录传过 RSC 边界 | client 边界下沉、只传需要的字段 | F5 |
-| `await a(); await b();` 无依赖却串行 | Promise.all / 并行 fetch | F6 |
-| 行内 `style={{}}` / `() => {}` 传给 memo 子组件 | useMemo/useCallback，或测出热点再 memo | F7 |
-| `import _ from "lodash"`、barrel import、重组件未 lazy | 直接导入、按需、dynamic() | F8 |
-| 长列表直接 `.map()` 上千行 | 虚拟化 / 分页 / content-visibility | F9 |
-| 只渲染成功态、`catch` 后 `return null` | 四态齐全 + Error Boundary | F10 |
-
-命中红线但确实不能按修法写（改不动、兼容、工期），**必须在回复里说出来**：「这里会有 P1 Chatty I/O，因为 X 本次保留」。静默写出坏形状是本 skill 唯一不可接受的失败方式。
-
-### 动作 A：写代码前预检
-
-动手前用**不超过 5 行**做完，不要写成报告：
-
-1. 这次要碰哪些层？（写库 / 读库 / 外部调用 / 客户端创建 / 后台任务 / 错误边界 / 结构）
-2. 按下面的表打开对应 reference，**只读那几条的「检出」**。
-3. 一句话回答：**我接下来要写的代码，会不会出现红线表里的形状？** 会 → 换写法；不会 → 继续写。
-
-| 你要动的地方 | 读哪几条 |
+| Severity | Typical findings |
 |---|---|
-| 新建模块/接口/抽象层/配置项 | D1、D3 |
-| 错误处理、校验、重试、降级、fallback | D2（先读这条）、P4 |
-| 读库路径（查询、列表接口、报表、导出） | P2、P6 |
-| 写库路径（`INSERT`/`UPDATE`/`DELETE`、schema、迁移） | P1、P10 |
-| 外部调用、队列、webhook、循环体 | P1、P4、P5 |
-| 连接 / 客户端 / 线程池 / 全局对象创建 | P3 |
-| Web 层起后台线程 / 定时任务 | P7 |
-| 模块边界、复用、依赖方向 | D4、D5、D6、D8 |
-| 组件里取数 / 数据状态（loading/error/refetch） | F1、F2、F3 |
-| useEffect / 订阅 / 定时器 / 事件回调 | F3、F4 |
-| `"use client"`、RSC props、server/client 拆分 | F5 |
-| 页面/路由/组件树的取数顺序 | F6 |
-| memo / Context / 列表渲染 / 输入响应 | F7、F9 |
-| 依赖、打包、路由入口、第三方脚本 | F8 |
-| 异步 UI、错误处理、白屏 | F10 |
+| **Must fix** | Hot-path cost amplification or hidden failures: D2, P1, P3, P4, P5, F1, F3, F10 |
+| **Recommended** | Higher extension or change cost: D1, D4, P2, P6, P7, F2, F6, F8 |
+| **Watch** | A trend that needs confirmation: D3, D5, D6, D7, D8, P8, P9, P10, F4, F5, F7, F9 |
 
-写完对着自己的 diff 再扫一遍红线表——**只扫新增和修改的行**，不顺手评价别人的代码。
+A **Watch** finding must name a concrete cost, such as the files and tests that the next change would affect. Finish with what you checked, finding counts by severity, and the biggest risk. Ask before refactoring if the user did not request changes.
 
-### 动作 B：审查代码
+## Judgment rules
 
-**1. 先圈定范围并说出来。** 按优先级取第一个可用的：用户指定的文件/目录 → `git diff`（有未提交改动）→ `git diff main...HEAD` → 按上面的位置表扫。开头一行写清：「审查范围：`src/db/**`，3 个文件」。范围不明先问，不要偷偷扫整仓。
+- Keep the diff proportional to the request; separate formatting, bulk renaming, and unrelated cleanup.
+- Do not justify a speculative wrapper with future flexibility or a silent fallback with resilience. Ask about unstated requirements. If a failure cannot be handled here, propagate it rather than hiding it.
+- If suggesting a cache, specify its complete key and freshness window. If removing a check, identify the layer that guarantees the invariant.
+- Judge by evidence, not by who or what wrote the code. Describe the smallest fix; label optional refactors separately.
 
-**2. 只收落得成形状的命中。** 每条必须能指到具体一行或一个指标；指不到的说明只是直觉，丢掉。报之前过一眼对应 reference 的「误报提醒」。宁少勿多：三条确凿的命中 > 十条"建议关注"。
+## Sources
 
-**3. 每条给四样东西**，按严重度排：
-
-```
-[必修] src/session/typing.ts:88 — P1 Chatty I/O
-证据：键盘事件里 await insertAttempt(...)，写库频率跟随按键而非提交次数
-影响：每次拼错写一行；日均 2 万按键 = 2 万次小事务，写库路径成为瓶颈
-方案：客户端累计 attempts，submitReview 时一次写入
-      改法：删掉 onKeyDown 里的 insert，改在 submitReview 里带 { attempts }；
-            repo.recordReview 加期望次数断言
-```
-
-| 档位 | 适用 |
-|---|---|
-| **[必修]** | 热路径上放大成本，或把故障藏起来：D2、P1、P3、P4、P5、F1、F3、F10 |
-| **[建议]** | 影响扩展性与后续改动成本：D1、D4、P2、P6、P7、F2、F6、F8 |
-| **[观察]** | 趋势判断，需后续确认才能定性：D3、D5、D6、D7、D8、P8、P9、P10、F4、F5、F7、F9 |
-
-**[观察] 档必须给出"下次改动的具体代价"**，否则删掉：能说出"改这个字段要动 6 个文件"才报 D5/D6；说不出就是"我觉得不优雅"。
-
-**4. 收尾三行**：
-
-```
-已查：D1–D4 + P1–P3 + D5–D8；范围 12 个文件；命中 3 条（1 必修 / 2 建议）
-最大风险：attempts 写入路径（[必修] P1）
-要我按方案改吗？可以先改必修那条，其余单开 PR。
-```
-
-**不要未经要求就动手重构。** 给方案 → 等确认 → 再改。
-
-## 借口表：这些理由一律不成立
-
-写代码和评审时，最容易的失败是先说服自己。下面这些说法在本 skill 里都不接受：
-
-| 你会这么想 | 为什么不成立 |
-|---|---|
-| "先跑通，以后再优化" | 你的会话结束后没人会回来；这个形状会被后续代码当成范例复制 |
-| "加个校验和/判空更安全" | 没有消费方的防御是纯成本，还把真实故障变成静默错误（D2） |
-| "多包一层，以后好扩展" | 第二个使用者出现前，这层是负债；下次改要穿过它（D1） |
-| "只要改一行，顺手格式化整个文件" | 改动半径就是评审成本；格式化和改动分开提交 |
-| "这块没测试覆盖，加个 try 兜住" | 兜住 = 隐藏。要么补测试，要么让它炸（D2） |
-| "需求没说，我猜它可能需要" | 这是要问的问题，不是要写的代码 |
-| "顺手把这个也清理一下" | 用户没要求的改动不进本次 diff |
-| "这是 AI 写的，所以肯定有问题" | 判据只有形状，不看作者。同样的形状人写的也照报 |
-
-## 判定纪律
-
-决定这个 skill 是帮忙还是烦人：
-
-- **先量改动半径，再谈反模式**。只改与请求相关的行；重排整个文件、批量重命名、"顺手清理有原因的 workaround"都拆成独立改动。一个改一行的需求产出 200 行 diff，评审成本已经超过它修掉的问题——这条优先于命中任何单个条目。
-- **只报当前范围碰得到的**。改一个写库路径时不要顺便指控三年前的架构选型（最多一句 [观察] + 理由）。
-- **重复 ≠ 都要抽**。形状相似而概念不同的代码不要合并；D4 说的是"同一概念只写一次"。
-- **缓存不是默认答案**。提 P6 必须同时给 key 组成和失效窗口，否则这条建议等于"加个缓存吧"；缓存难失效时，不加比加错好。
-- **防御不是默认答案，但删除防御要给出失败路径**。说"这个判空多余"必须能说出"它该在哪一层保证"。
-- **修法必须是最小改动**。能解决已命中问题就够；顺手重构请单列并标注"非反模式，可选"。
-
-## 出处
-
-P 系列的名称与检出方向来自 Microsoft Azure Architecture Center 的 *Performance antipatterns* 目录（原文每条分 `Problem description` / `How to detect` / `How to fix` 三节）。D 系列中七条来自 Davis (1988) 的 design smells（"design smell" 一词由 Tom Gilb 提出），Robert C. Martin 在 *Agile Software Development* 中把它与依赖管理联系起来；D2 Over-Protection 由对 LLM 生成代码的评审实践归纳，形状对应"防御性编程"被滥用的那部分。**两套编号都按排查优先级重排过，与原文顺序不同**——引用原文献时用条目名，不要用编号。条目文本与检出信号都收在 `references/` 里，不依赖任何外部文件即可使用。
+The P list draws from Microsoft Azure Architecture Center's *Performance antipatterns*. Seven D entries draw from Davis (1988), as discussed by Robert C. Martin in *Agile Software Development*; D2 comes from reviewing generated code. The frontend reference lists its sources. The numbering reflects review priority, not the source ordering; cite source entries by name. Translated and adapted from the original `code-smells-skill` documentation for fskill.

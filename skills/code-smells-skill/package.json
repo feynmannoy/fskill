@@ -2,7 +2,7 @@
   "name": "code-smells-skill",
   "version": "2.4.0",
   "license": "CC-BY-4.0",
-  "description": "识别结构、后端性能和前端反模式。",
+  "description": "Spot structural, backend performance, and frontend antipatterns.",
   "scripts": {
     "check": "bash scripts/check.sh"
   },
