@@ -1,6 +1,5 @@
 ---
 name: impeccable
-disable-model-invocation: true
 description: Design, audit, or polish web and mobile interfaces and their design systems.
 version: 4.12.0
 license: Apache 2.0
@@ -9,7 +8,7 @@ allowed-tools:
   - Bash(.pi/skills/impeccable/scripts/impeccable *)
 ---
 
-<!-- Modified for fskill: shortened the upstream description. -->
+<!-- Modified for fskill: shortened the upstream description and enabled automatic discovery. -->
 
 This skill gives you the tools and permission to make design that earns the name out-of-distribution craft. Work as an award-winning design director would: production-grade code, a clear POV, a deep grasp of what the client and its users need, and exceptional craft.
 

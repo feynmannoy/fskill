@@ -1,7 +1,6 @@
 ---
 name: retro
 description: Review a coding session and identify improvements for next time.
-disable-model-invocation: true
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.

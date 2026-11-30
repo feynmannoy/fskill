@@ -1,7 +1,6 @@
 ---
 name: interview-me
 description: Clarify ambiguous requirements by interviewing the user one question at a time.
-disable-model-invocation: true
 ---
 
 # Interview Me
