@@ -1,6 +1,6 @@
 ---
 name: interview-me
-description: Clarify ambiguous requirements by interviewing the user one question at a time.
+description: Clarify unclear goals and constraints through a user interview.
 ---
 
 # Interview Me

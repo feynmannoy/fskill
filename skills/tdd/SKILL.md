@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Write integration tests or make changes test-first with red, green, and refactor.
+description: Write integration tests or implement known behavior test-first.
 ---
 
 # Test-Driven Development

@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate a question using primary sources and write a cited research note.
+description: Investigate questions and write notes citing primary sources.
 ---
 
 Do the research in the current session by default. Use a background agent with a fresh context only if the user explicitly authorizes delegation and the tool is available.

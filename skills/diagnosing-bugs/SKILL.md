@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Reproduce and isolate hard bugs, intermittent failures, and performance regressions.
+description: Reproduce and diagnose unexplained failures or regressions.
 ---
 
 # Diagnose a Bug

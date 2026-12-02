@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Clarify domain terminology and capture it in glossaries or ADRs.
+description: Define domain concepts, relationships, and canonical terminology.
 ---
 
 # Domain Modeling

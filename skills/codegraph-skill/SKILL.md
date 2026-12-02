@@ -1,6 +1,6 @@
 ---
 name: codegraph-skill
-description: Use CodeGraph to trace symbols, call paths, change impact, and affected tests.
+description: Use CodeGraph to trace calls, change impact, and affected tests.
 ---
 
 # CodeGraph: Structural Search

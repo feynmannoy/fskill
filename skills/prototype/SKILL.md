@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Build a throwaway prototype to test a UI, state model, or behavior.
+description: Prototype UI variants or state transitions in throwaway demos.
 ---
 
 # Prototype

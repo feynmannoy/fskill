@@ -1,6 +1,6 @@
 ---
 name: impeccable
-description: Design, critique, or refine the visual design of web and mobile interfaces.
+description: Design or critique web and mobile visuals and UX.
 version: 4.12.0
 license: Apache 2.0
 allowed-tools:

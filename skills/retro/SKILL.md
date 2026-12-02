@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Review a coding session and identify improvements for next time.
+description: Reflect on a coding session to improve future workflows.
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.

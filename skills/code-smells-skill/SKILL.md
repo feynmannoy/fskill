@@ -1,15 +1,15 @@
 ---
 name: code-smells-skill
-description: Check planned or actual code changes for structural and performance antipatterns.
+description: Spot structural and performance antipatterns in code or plans.
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"
 ---
 # Code Smells
 
-Look for observable patterns that increase the cost of the next change or amplify the cost of each request or interaction. These checklists do not cover correctness, security, accessibility, data races, data consistency, test quality, or style preferences.
+Look for observable patterns that raise change, request, or interaction costs. Correctness, security, accessibility, data races, data consistency, test quality, and style are out of scope.
 
-Check structural debt first: it has no alerts and spreads when later changes copy existing patterns. Backend and frontend issues often have clearer entry points. Within each list, lower numbers are checked first. This is a review order, not a frequency measurement or severity rating.
+Check structural debt first: it spreads through copying without triggering alerts. Within each list, check lower IDs first; these indicate order, not frequency or severity.
 
 | ID | Pattern | What to avoid or change |
 |---|---|---|
@@ -46,7 +46,7 @@ Read only the relevant entries in [design-decay](references/design-decay.md), [p
 
 ## Action A: Before and after writing code
 
-In no more than five lines, identify the touched layers, read the matching detection signals, and say whether the planned code would introduce a listed pattern. If so, choose a different implementation. If compatibility or scope rules it out, name the pattern and explain why it remains. After editing, rescan only added or changed lines.
+Identify touched layers and read their detection signals. In at most five lines, name the layers and say whether the plan introduces a listed pattern. If it does, change the plan or explain which pattern remains and why compatibility or scope prevents a fix. After editing, rescan only added or changed lines.
 
 | Where you are working | Read |
 |---|---|
@@ -68,9 +68,9 @@ In no more than five lines, identify the touched layers, read the matching detec
 
 ## Action B: Review code
 
-1. State the scope. Prefer user-specified paths, then uncommitted `git diff`, then `git diff main...HEAD`, then use the table above to narrow the area. Ask if the scope is unclear; do not silently scan the whole repository.
-2. Keep only findings you can tie to a specific line or metric. Check the reference's false positives first. Three well-supported findings are better than ten guesses.
-3. Sort findings by severity. For each, cite `file:line`, name the pattern, show the evidence, explain the impact, and give the smallest concrete fix.
+1. State the scope: user-specified paths, then uncommitted `git diff`, then `git diff main...HEAD`. Narrow with the table above. If unclear, ask rather than scanning the whole repository.
+2. Check the reference's false positives before reporting. Keep only findings backed by a specific line or metric.
+3. Sort by severity. Give each finding's `file:line`, pattern, evidence, impact, and smallest concrete fix.
 
 | Severity | Typical findings |
 |---|---|
@@ -78,7 +78,7 @@ In no more than five lines, identify the touched layers, read the matching detec
 | **Recommended** | Higher extension or change cost: D1, D4, P2, P6, P7, F2, F6, F8 |
 | **Watch** | A trend that needs confirmation: D3, D5, D6, D7, D8, P8, P9, P10, F4, F5, F7, F9 |
 
-A **Watch** finding must name a concrete cost, such as the files and tests that the next change would affect. Finish with what you checked, finding counts by severity, and the biggest risk. Ask before refactoring if the user did not request changes.
+For **Watch** findings, name a concrete cost (e.g., files and tests affected by the next change). Close with coverage, counts by severity, and the biggest risk. Ask before refactoring unless changes were requested.
 
 ## Judgment rules
 

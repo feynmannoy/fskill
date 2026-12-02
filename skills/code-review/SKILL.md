@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Review a PR, branch, or diff against requirements and repository standards.
+description: Review PRs or diffs against requirements and repo standards.
 ---
 
 Review the requested changes along two axes:

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Summarize the current session so another agent can resume the work.
+description: Capture current progress so another agent can resume.
 argument-hint: "What will the next session be used for?"
 ---
 

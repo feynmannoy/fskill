@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Design deep modules, simpler interfaces, and better test seams.
+description: Design deep modules with small, testable interfaces.
 ---
 
 # Codebase Design

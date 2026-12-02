@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Check web UI code against accessibility and interaction guidelines.
+description: Audit web UI source against bundled interface guidelines.
 license: MIT
 metadata:
   author: vercel
