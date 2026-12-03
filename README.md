@@ -12,6 +12,8 @@ Restart Pi or run `/reload` after installing. Use `/skill:<name>` to invoke a sk
 
 ## Included skills
 
-`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `handoff`, `impeccable`, `interview-me`, `pr`, `prototype`, `research`, `retro`, `tdd`, and `web-design-guidelines`.
+`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `handoff`, `interview-me`, `pr`, `prototype`, `research`, `retro`, `tdd`, and `web-design-guidelines`.
 
 All included skills are available in this package; no separate skill repositories need to be installed. `codegraph-skill` still requires the CodeGraph CLI. Licenses and attribution are kept with their respective skills.
+
+Impeccable is not bundled. To use it, run the [upstream installer](https://github.com/pbakaus/impeccable#installation) with `npx impeccable install`.
