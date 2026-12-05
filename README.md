@@ -12,12 +12,17 @@ Restart Pi or run `/reload` after installing. Use `/skill:<name>` to invoke a sk
 
 ## Included skills
 
-`codegraph-skill`, `grill-with-docs`, `prototype`, `retro`, `tdd`, and `writing-for-agents`.
+| Skill | Use it to |
+| --- | --- |
+| `codegraph-skill` | Trace unfamiliar code, callers, and change impact across files. Requires the CodeGraph CLI. |
+| `grill-with-docs` | Stress-test a plan against the code and domain language. Record agreed terms in `CONTEXT.md` and significant decisions as ADRs. |
+| `prototype` | Compare UI ideas or try tricky interactions in a disposable demo. |
+| `retro` | Review a coding session and decide what to improve for future runs. |
+| `tdd` | Build or fix behavior through small red → green slices, testing through public interfaces. |
+| `writing-for-agents` | Write or revise skills and agent instructions. `retro` uses it as a shared reference. |
 
-Use `/skill:grill-with-docs` to stress-test a plan against the code and domain language, recording agreed terms in `CONTEXT.md` and significant decisions as ADRs. This is [Matt Pocock's standalone upstream version](https://github.com/mattpocock/skills/tree/694fa30311e02c2639942308513555e61ee84a6f/skills/engineering/grill-with-docs), bundled unchanged with its templates.
+`grill-with-docs` bundles [Matt Pocock's standalone upstream version](https://github.com/mattpocock/skills/tree/694fa30311e02c2639942308513555e61ee84a6f/skills/engineering/grill-with-docs) unchanged, including its templates. Licenses and attribution are kept with each skill.
 
-`retro` uses `writing-for-agents` as a shared reference for improving agent instructions and skills. `tdd` drives implementation through small red → green slices.
-
-All included skills are available in this package; no separate skill repositories need to be installed. `codegraph-skill` still requires the CodeGraph CLI. Licenses and attribution are kept with their respective skills.
+## Optional: Impeccable
 
 Impeccable is not bundled. To use it, run the [upstream installer](https://github.com/pbakaus/impeccable#installation) with `npx impeccable install`.
