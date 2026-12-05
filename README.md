@@ -12,7 +12,11 @@ Restart Pi or run `/reload` after installing. Use `/skill:<name>` to invoke a sk
 
 ## Included skills
 
-`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `handoff`, `interview-me`, `pr`, `prototype`, `research`, `retro`, `tdd`, and `web-design-guidelines`.
+`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `handoff`, `pr`, `prototype`, `research`, `retro`, `tdd`, `web-design-guidelines`, and `writing-for-agents`.
+
+Use `/skill:grill-me` to clarify a request, stress-test an idea or decision, or run a mock interview. For technical design, it can also probe domain terms, storage, and end-to-end flow.
+
+`retro` uses `writing-for-agents` as a shared reference for improving agent instructions and skills. For coding, `code-smells-skill` sets and checks change-specific constraints before and after implementation; `tdd` drives implementation through small red → green slices.
 
 All included skills are available in this package; no separate skill repositories need to be installed. `codegraph-skill` still requires the CodeGraph CLI. Licenses and attribution are kept with their respective skills.
 

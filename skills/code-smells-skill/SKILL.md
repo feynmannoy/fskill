@@ -1,6 +1,6 @@
 ---
 name: code-smells-skill
-description: Spot structural and performance antipatterns in code or plans.
+description: Set structural and performance guardrails before coding, then verify them against the diff.
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"
@@ -46,7 +46,9 @@ Read only the relevant entries in [design-decay](references/design-decay.md), [p
 
 ## Action A: Before and after writing code
 
-Identify touched layers and read their detection signals. In at most five lines, name the layers and say whether the plan introduces a listed pattern. If it does, change the plan or explain which pattern remains and why compatibility or scope prevents a fix. After editing, rescan only added or changed lines.
+1. **Before the first implementation edit**, identify the touched layers using the table below and read only their relevant detection signals. Write a preflight of at most five lines in the plan or progress update: turn the applicable pattern IDs into concrete constraints for this change (e.g., `P1: one bulk lookup per export, not one query per row`). If none apply, say why. If a constraint cannot be met within scope or compatibility limits, name the exception and its cost before editing.
+2. **Implement the change.** Use [TDD](../tdd/SKILL.md) when appropriate to drive the red → green slices. The preflight constrains the implementation; it does not prescribe the editing or testing method. If the touched layers change, update the preflight before editing those layers.
+3. **Before handoff**, check each preflight constraint against the added or changed lines. Follow a changed call into its surrounding code only as needed to verify the constraint. Record `met`, `fixed`, or `open` with brief evidence; if nothing applied, say so. Fix violations introduced by this change when in scope and recheck; report any remaining exception. Passing tests alone are not evidence that a smell constraint was met.
 
 | Where you are working | Read |
 |---|---|

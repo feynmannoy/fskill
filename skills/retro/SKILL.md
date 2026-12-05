@@ -1,13 +1,13 @@
 ---
 name: retro
-description: Reflect on a coding session to improve future workflows.
+description: Review a coding session and recommend improvements to agent instructions, tooling, and checks.
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps
 
-1. Call the Skill tool with `writing-for-agents` for the writing style guide.
+1. Read [writing-for-agents](../writing-for-agents/SKILL.md) before recommending changes to agent instructions, pointers, or skills.
 
 2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn't specify a session, default to the current one.
 
@@ -31,7 +31,7 @@ Remember that all work goes through two stages: implementation and review. The i
 
 The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
 
-This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
+Review checks the full set of repo coding standards. This does not replace a focused [code-smells preflight and postflight](../code-smells-skill/SKILL.md) for the specific change being implemented.
 
 ### Files
 

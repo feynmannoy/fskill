@@ -2,7 +2,7 @@
 
 Help coding agents catch three kinds of debt in otherwise working code: structural debt (D1–D8), backend performance debt (P1–P10), and frontend debt (F1–F10). The checklists describe observable patterns, false positives, and concrete fixes. Check earlier items first within each category; review order is not severity.
 
-Before editing, run a short preflight for the layers you will touch. After editing, look only at your changed lines. In review, report evidence, impact, and the smallest useful fix with a `file:line` reference. Ask before refactoring if the user did not request changes.
+Before editing, turn the relevant checks into concrete constraints for this change. After editing, use the diff to verify those same constraints and report any exception. [TDD](../tdd/SKILL.md) is the implementation method between these checks. In a standalone review, report evidence, impact, and the smallest useful fix with a `file:line` reference. Ask before refactoring if the user did not request changes.
 
 ## Install and use
 

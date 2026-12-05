@@ -1,11 +1,13 @@
 ---
 name: tdd
-description: Write integration tests or implement known behavior test-first.
+description: Write integration tests or implement known behavior in test-first red-green slices.
 ---
 
 # Test-Driven Development
 
 TDD is the red → green loop. This skill is the reference that makes that loop produce tests worth keeping: what a good test is, where tests go, the anti-patterns, and the rules of the loop. Every section applies on every cycle: consult them before and during the loop, not after.
+
+TDD governs how you implement. For product code changes involving module structure, I/O, or frontend data flow and rendering, run [code-smells Action A](../code-smells-skill/SKILL.md#action-a-before-and-after-writing-code) around the implementation: reuse an existing preflight or write one before editing, then check its constraints once against the final diff, not after each slice.
 
 When exploring the codebase, read the project glossary **if it exists** — the path in `AGENTS.md`, else `docs/GLOSSARY.md`, else `GLOSSARY.md` — so test names and interface vocabulary match the project's domain language, and respect ADRs in the area you're touching.
 
