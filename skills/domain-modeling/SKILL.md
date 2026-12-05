@@ -1,6 +1,6 @@
 ---
 name: domain-modeling
-description: Define domain concepts, relationships, and canonical terminology.
+description: Use when it’s unclear what a term means, how concepts relate, or whether the code and requirements use the same words for the same things. This skill checks real examples against the code and records the agreed terms and relationships in the project glossary.
 ---
 
 # Domain Modeling

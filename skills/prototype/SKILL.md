@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Prototype UI variants or state transitions in throwaway demos.
+description: Use when you need to compare UI ideas or see how tricky state changes play out. This skill builds a disposable demo that lets you switch between designs or try actions and see how the state changes.
 ---
 
 # Prototype

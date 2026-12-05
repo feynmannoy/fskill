@@ -1,6 +1,6 @@
 ---
 name: research
-description: Investigate questions and write notes citing primary sources.
+description: Use when you need an answer you can verify against official docs, specs, source code, or first-party APIs. This skill writes a Markdown note with the findings and links to the sources that support them.
 ---
 
 Do the research in the current session by default. Use a background agent with a fresh context only if the user explicitly authorizes delegation and the tool is available.

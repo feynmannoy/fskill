@@ -1,6 +1,6 @@
 ---
 name: grill-me
-description: Clarify requests, stress-test ideas or decisions, or run mock interviews.
+description: Use when you want to clarify a request, test whether a plan holds up, or practice an interview. This skill asks focused questions and summarizes what’s settled or gives feedback on your interview answers.
 disable-model-invocation: true
 ---
 

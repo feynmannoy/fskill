@@ -1,6 +1,6 @@
 ---
 name: code-smells-skill
-description: Set structural and performance guardrails before coding, then verify them against the diff.
+description: Use when you’re about to change code or want to check an existing diff for design and performance problems. This skill explains what to watch out for, checks the changed lines, and points out problems with evidence and a suggested fix.
 license: CC-BY-4.0
 metadata:
   version: "2.3.0"

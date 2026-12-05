@@ -1,6 +1,6 @@
 ---
 name: codegraph-skill
-description: Use CodeGraph to trace calls, change impact, and affected tests.
+description: Use when you need to understand unfamiliar code, follow a feature across files, or check what a change might affect. CodeGraph shows where functions and types are defined, what calls what, and which code and tests may be affected.
 ---
 
 # CodeGraph: Structural Search

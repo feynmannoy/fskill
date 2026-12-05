@@ -1,6 +1,6 @@
 ---
 name: codebase-design
-description: Design deep modules with small, testable interfaces.
+description: Use when you need to decide how to split code into modules or what an interface should expose. This skill helps you hide internal details behind a small interface and test behavior through that interface.
 ---
 
 # Codebase Design

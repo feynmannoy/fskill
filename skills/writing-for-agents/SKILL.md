@@ -1,6 +1,6 @@
 ---
 name: writing-for-agents
-description: Write or edit agent docs, including skills, AGENTS.md, and CLAUDE.md.
+description: Use when you write or revise instructions for an agent, such as a skill, AGENTS.md, or CLAUDE.md. This skill helps make it clear when to follow each instruction, what to do, and how to know when the work is done.
 ---
 
 Reference for writing any document an agent consumes: a skill, an `AGENTS.md` / `CLAUDE.md`, a doc reached by a pointer. The packaging differs; the writing does not: the same levers make each one predictable, since the agent takes the same _process_ every run rather than producing the same output.

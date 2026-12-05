@@ -1,6 +1,6 @@
 ---
 name: diagnosing-bugs
-description: Reproduce and diagnose unexplained failures or regressions.
+description: Use when something breaks and you don’t know why or how to reproduce it. This skill looks for a reliable way to trigger the failure, checks possible causes, and reports what the evidence shows and what to try next.
 ---
 
 # Diagnose a Bug

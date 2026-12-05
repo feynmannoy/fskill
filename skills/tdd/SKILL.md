@@ -1,6 +1,6 @@
 ---
 name: tdd
-description: Write integration tests or implement known behavior in test-first red-green slices.
+description: Use when the expected behavior is clear and you need to test it, build it, or fix it. This skill writes integration tests that check what callers can observe. For a code change, it first shows the test failing for the right reason, then makes the smallest change that passes it.
 ---
 
 # Test-Driven Development

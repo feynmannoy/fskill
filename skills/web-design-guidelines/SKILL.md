@@ -1,6 +1,6 @@
 ---
 name: web-design-guidelines
-description: Audit web UI source against bundled interface guidelines.
+description: Use when you want to check an existing web UI for issues such as missing labels or broken keyboard navigation. This skill compares the source to the bundled interface guidelines and reports which files and lines need attention.
 license: MIT
 metadata:
   author: vercel

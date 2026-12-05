@@ -1,6 +1,6 @@
 ---
 name: pr
-description: Write or revise a pull request description.
+description: Use when you need to write or revise a PR description. This skill explains what changed and why, shows how it was checked, and calls out risks or steps to know about before merging.
 metadata:
   credits:
     skill: show-me

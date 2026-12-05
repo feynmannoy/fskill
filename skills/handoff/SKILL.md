@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Capture current progress so another agent can resume.
+description: Use when a task will continue in a new session or with another agent. This skill writes a handoff with what’s done, what’s still open, what to do next, and which files and skills to use, without including sensitive information.
 argument-hint: "What will the next session be used for?"
 ---
 

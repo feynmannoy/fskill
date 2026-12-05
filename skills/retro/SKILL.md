@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Review a coding session and recommend improvements to agent instructions, tooling, and checks.
+description: Use when you want future coding sessions to go better. This skill looks at what slowed the agent down or led to mistakes and recommends which instructions, tools, or automated checks to improve first.
 ---
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
