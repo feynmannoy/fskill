@@ -1,6 +1,6 @@
 ---
 name: code-review
-description: Use when you need to review a PR, a diff, or local changes. This skill checks two things separately: whether the change meets the requirements and whether it follows the repo’s coding standards. It points to the relevant lines for each finding.
+description: "Use when you need to review a PR, a diff, or local changes. This skill checks two things separately: whether the change meets the requirements and whether it follows the repo’s coding standards. It points to the relevant lines for each finding."
 ---
 
 Review the requested changes along two axes:
