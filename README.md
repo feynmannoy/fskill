@@ -12,9 +12,9 @@ Restart Pi or run `/reload` after installing. Use `/skill:<name>` to invoke a sk
 
 ## Included skills
 
-`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-me`, `handoff`, `pr`, `prototype`, `research`, `retro`, `tdd`, `web-design-guidelines`, and `writing-for-agents`.
+`code-review`, `code-smells-skill`, `codebase-design`, `codegraph-skill`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `handoff`, `pr`, `prototype`, `research`, `retro`, `tdd`, `web-design-guidelines`, and `writing-for-agents`.
 
-Use `/skill:grill-me` to clarify a request, stress-test an idea or decision, or run a mock interview. For technical design, it can also probe domain terms, storage, and end-to-end flow.
+Use `/skill:grill-with-docs` to stress-test a plan against the code and domain language, recording agreed terms in `CONTEXT.md` and significant decisions as ADRs. This is [Matt Pocock's standalone upstream version](https://github.com/mattpocock/skills/tree/694fa30311e02c2639942308513555e61ee84a6f/skills/engineering/grill-with-docs), bundled unchanged with its templates.
 
 `retro` uses `writing-for-agents` as a shared reference for improving agent instructions and skills. For coding, `code-smells-skill` sets and checks change-specific constraints before and after implementation; `tdd` drives implementation through small red → green slices.
 
