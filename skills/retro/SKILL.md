@@ -31,7 +31,7 @@ Remember that all work goes through two stages: implementation and review. The i
 
 The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
 
-Review checks the full set of repo coding standards. This does not replace a focused [code-smells preflight and postflight](../code-smells-skill/SKILL.md) for the specific change being implemented.
+Review checks the full set of repo coding standards.
 
 ### Files
 

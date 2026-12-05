@@ -1,3 +1,0 @@
-interface:
-  display_name: "Code Smells"
-  short_description: "Spot structural, backend performance, and frontend antipatterns"
